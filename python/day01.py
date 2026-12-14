@@ -31,3 +31,14 @@ lst = read_file("day01.txt")
 v = multiply_nums(extract_values(get_three_most_common(read_file(filename))))
 
 print(v)
+
+
+
+def get_three_least_common(lst):
+    # the three most common
+    counts = Counter(lst).most_common()[-3:]
+    return counts
+
+
+v = multiply_nums(extract_values(get_three_least_common(read_file(filename))))
+print(v)
