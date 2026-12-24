@@ -1,0 +1,40 @@
+# Advent of Code 2026
+
+My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
+
+**Stars so far: 4** ⭐
+
+## Progress
+
+| Day | Solution | Part 1 | Part 2 | Stars | Approach |
+|:---:|:--------:|-------:|-------:|:-----:|----------|
+| [1](https://adventofcode.com/2026/day/1) | [day01.py](python/day01/day01.py) | 114404778 | 301848182 | ⭐⭐ | Rank numbers by frequency with `Counter` |
+| [2](https://adventofcode.com/2026/day/2) | [day02.py](python/day02/day02.py) | 3969 | 6463 | ⭐⭐ | Step around a color wheel; sort to maximize travel |
+
+Everyone gets different puzzle input, so your answers will differ from mine.
+
+## Running a solution
+
+You need Python 3.8 or later. There is nothing else to install.
+
+Puzzle inputs aren't included, because Advent of Code
+[asks people not to share them](https://adventofcode.com/about). To run a day:
+
+1. Download your own input from the puzzle page.
+2. Save it as `dayNN.txt` in that day's folder, for example `python/day02/day02.txt`.
+3. Run the script from inside that folder:
+
+   ```bash
+   cd python/day02
+   python3 day02.py
+   ```
+
+## Layout
+
+```
+python/
+  dayNN/
+    dayNN.py         solution
+    dayNN-test.txt   example from the puzzle page (some days)
+    dayNN.txt        your input (ignored by git)
+```
