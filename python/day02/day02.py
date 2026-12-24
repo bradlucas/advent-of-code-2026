@@ -1,17 +1,12 @@
 #!/usr/bin/env python3
+"""https://adventofcode.com/2026/day/2"""
 
-from collections import Counter
-from functools import reduce
 from itertools import cycle, islice
-
 
 waypoints_string = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
 # infinite list of waypoints
 waypoints = cycle(waypoints_string)
-
-# https://adventofcode.com/2026/day/2/input
-filename = "day02-test.txt"
 
 def read_file(fname):
     content = ""
@@ -19,16 +14,13 @@ def read_file(fname):
         content = f.read()
     return content.strip()
 
-
 sentinel = object()
 
 # Iterate over the program looking for each new color while keeping count of the steps
-
-
 def run(program, waypoints):
     cnt = 0
     cmd = next(program, sentinel)
-    # loop over the waypoints
+    # loop over the waypoints``
     while (pos := next(waypoints)):
         if cnt > 0 and pos == cmd:
             cmd = next(program, sentinel)
@@ -37,28 +29,18 @@ def run(program, waypoints):
         cnt += 1
     return cnt
 
-program = iter("obbvb")
-print(run(program, cycle(waypoints_string)))
+def check_examples_part1():
+    assert run(iter("obbvb"), cycle(waypoints_string)) == 16
+    assert run(iter("roygbv"), cycle(waypoints_string)) == 11
+    assert run(iter("vbgyor"), cycle(waypoints_string)) == 30
+    assert run(iter("vvvvvv"), cycle(waypoints_string)) == 35
 
-program = iter("roygbv")
-print(run(program, cycle(waypoints_string)))
+def run_part1(filename):
+    program = iter(read_file(filename))
+    print("Part 1: ", run(program, cycle(waypoints_string)))
 
-program = iter("vbgyor")
-print(run(program, cycle(waypoints_string)))
-
-program = iter("vvvvvv")
-print(run(program, cycle(waypoints_string)))
-
-program = iter(read_file(filename))
-print(run(program, cycle(waypoints_string)))
-
-
-
-print("----------")
-
-
-
-
+# ----------------------------------------------------------------------------------------------------
+#
 # r o y g b v | r o y g b v | r o y g b v | r o y g b v
 
 # Original program
@@ -80,22 +62,27 @@ alphabet = "rvbgyo"
 def sort(l):
     return sorted(l, key=lambda word: [alphabet.index(c) for c in word])
 
-
 # run(iter(['r', 'r', 'b', 'b', 'y', 'y']), cycle(waypoints_string))
-#
-print(run(iter(sort("rybryb")), cycle(waypoints_string)))
 
 
-print(run(iter(sort("vrvbvg")), cycle(waypoints_string)))
+def check_examples_part2():
+    assert run(iter(sort("rybryb")), cycle(waypoints_string)) == 32
+    assert run(iter(sort("vrvbvg")), cycle(waypoints_string)) == 33
+    assert run(iter(sort("groovyyoyo")), cycle(waypoints_string)) == 55
+    assert run(iter(sort("roygbvroygbvroygbv")), cycle(waypoints_string)) == 103
+
+def run_part2(filename):
+    print("Part 2: ", run(iter(sort(read_file(filename))), cycle(waypoints_string)))
 
 
+def main():
+    filename = "day02-test.txt"
+    check_examples_part1()
+    run_part1(filename)
 
-print(run(iter(sort("groovyyoyo")), cycle(waypoints_string)))
+    check_examples_part2()
+    run_part2(filename)
 
 
-print(run(iter(sort("roygbvroygbvroygbv")), cycle(waypoints_string)))
-
-
-print("----------")
-
-print(run(iter(sort(read_file(filename))), cycle(waypoints_string)))
+if __name__ == "__main__":
+    main()
