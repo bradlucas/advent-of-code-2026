@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """https://adventofcode.com/2026/day/2"""
 
-from itertools import cycle, islice
+from itertools import cycle
 
-waypoints_string = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
+WAYPOINTS_STRING = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
-# infinite list of waypoints
-waypoints = cycle(waypoints_string)
 
 def read_file(fname):
     content = ""
@@ -14,11 +12,19 @@ def read_file(fname):
         content = f.read()
     return content.strip()
 
-sentinel = object()
-
-# Iterate over the program looking for each new color while keeping count of the steps
-def run(program, waypoints):
+def count_steps(program):
+    """Iterate over the program looking for each new color while keeping count of the steps"""
     cnt = 0
+    if not program:
+        return 0
+
+    # Substractin the sets of the program from the colors will leave an unknown color which is an error
+    if unknown := set(program) - set(WAYPOINTS_STRING):
+        raise ValueError(f"unknown colors:  {unknown}")
+
+    program = iter(program)
+    waypoints = cycle(WAYPOINTS_STRING)
+    sentinel = object()
     cmd = next(program, sentinel)
     # loop over the waypoints``
     while (pos := next(waypoints)):
@@ -30,50 +36,38 @@ def run(program, waypoints):
     return cnt
 
 def check_examples_part1():
-    assert run(iter("obbvb"), cycle(waypoints_string)) == 16
-    assert run(iter("roygbv"), cycle(waypoints_string)) == 11
-    assert run(iter("vbgyor"), cycle(waypoints_string)) == 30
-    assert run(iter("vvvvvv"), cycle(waypoints_string)) == 35
+    assert count_steps("obbvb") == 16
+    assert count_steps("roygbv") == 11
+    assert count_steps("vbgyor") == 30
+    assert count_steps("vvvvvv") == 35
 
 def run_part1(filename):
-    program = iter(read_file(filename))
-    print("Part 1: ", run(program, cycle(waypoints_string)))
+    program = read_file(filename)
+    print("Part 1: ", count_steps(program))
 
-# ----------------------------------------------------------------------------------------------------
-#
-# r o y g b v | r o y g b v | r o y g b v | r o y g b v
 
-# Original program
-# r y b r y b
-#
-# Rearranged program to maximize travel
-# r r b b y y
-#
-# 6 6 4 6 4 6 = 32
-#
-#
-# Starting at r what is the farthest next color, r then v, b, g, y, o
-#
-# Sort program into this pattern
-# r v b g y o
 
-alphabet = "rvbgyo"
+def maximize_travel(program):
+    """Reorder the program so that it takes the most steps
 
-def sort(l):
-    return sorted(l, key=lambda word: [alphabet.index(c) for c in word])
+    Starting at r what is the farthest next color, r then v, b, g, y, o
+    Sort program into this pattern
+    r v b g y o
 
-# run(iter(['r', 'r', 'b', 'b', 'y', 'y']), cycle(waypoints_string))
+    This is the reverse of the color pattern in the WAYPOINTS_STRING
 
+    """
+    alphabet = "rvbgyo"
+    return sorted(program, key=lambda word: [alphabet.index(c) for c in word])
 
 def check_examples_part2():
-    assert run(iter(sort("rybryb")), cycle(waypoints_string)) == 32
-    assert run(iter(sort("vrvbvg")), cycle(waypoints_string)) == 33
-    assert run(iter(sort("groovyyoyo")), cycle(waypoints_string)) == 55
-    assert run(iter(sort("roygbvroygbvroygbv")), cycle(waypoints_string)) == 103
+    assert count_steps(maximize_travel("rybryb")) == 32
+    assert count_steps(maximize_travel("vrvbvg")) == 33
+    assert count_steps(maximize_travel("groovyyoyo")) == 55
+    assert count_steps(maximize_travel("roygbvroygbvroygbv")) == 103
 
 def run_part2(filename):
-    print("Part 2: ", run(iter(sort(read_file(filename))), cycle(waypoints_string)))
-
+    print("Part 2: ", count_steps(maximize_travel(read_file(filename))))
 
 def main():
     filename = "day02-test.txt"
