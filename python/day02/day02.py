@@ -70,7 +70,7 @@ def run_part2(filename):
     print("Part 2: ", count_steps(maximize_travel(read_file(filename))))
 
 def main():
-    filename = "day02-test.txt"
+    filename = "day02.txt"
     check_examples_part1()
     run_part1(filename)
 
