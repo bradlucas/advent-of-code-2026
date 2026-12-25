@@ -2,15 +2,14 @@
 """https://adventofcode.com/2026/day/2"""
 
 from itertools import cycle
+from pathlib import Path
+
 
 WAYPOINTS_STRING = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
 
 
 def read_file(fname):
-    content = ""
-    with open(fname) as f:
-        content = f.read()
-    return content.strip()
+    return Path(fname).read_text().strip()
 
 def count_steps(program):
     """Iterate over the program looking for each new color while keeping count of the steps"""
