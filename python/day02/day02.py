@@ -1,38 +1,31 @@
 #!/usr/bin/env python3
 """https://adventofcode.com/2026/day/2"""
 
-from itertools import cycle
 from pathlib import Path
 
-
-WAYPOINTS_STRING = "roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv"
+COLORS = "roygbv"
 
 
 def read_file(fname):
     return Path(fname).read_text().strip()
 
+
 def count_steps(program):
-    """Iterate over the program looking for each new color while keeping count of the steps"""
-    cnt = 0
-    if not program:
-        return 0
+    """Return the steps needed to visit each color in order, starting at r.
 
-    # Substractin the sets of the program from the colors will leave an unknown color which is an error
-    if unknown := set(program) - set(WAYPOINTS_STRING):
-        raise ValueError(f"unknown colors:  {unknown}")
+    Number the colors by position:
 
-    program = iter(program)
-    waypoints = cycle(WAYPOINTS_STRING)
-    sentinel = object()
-    cmd = next(program, sentinel)
-    # loop over the waypoints``
-    while (pos := next(waypoints)):
-        if cnt > 0 and pos == cmd:
-            cmd = next(program, sentinel)
-            if cmd is sentinel:
-                break
-        cnt += 1
-    return cnt
+    r o y g b v
+    0 1 2 3 4 5
+    """
+    position = steps = 0    # start at 'r', no steps yet
+    for color in program:
+        target = COLORS.index(color)
+        # -1 then +1 makes a repeated color a full lap of 6, not 0
+        steps += (target - position - 1) % len(COLORS) + 1
+        position = target   # the next move starts here
+    return steps
+
 
 def check_examples_part1():
     assert count_steps("obbvb") == 16
@@ -40,24 +33,22 @@ def check_examples_part1():
     assert count_steps("vbgyor") == 30
     assert count_steps("vvvvvv") == 35
 
+
 def run_part1(filename):
     program = read_file(filename)
-    print("Part 1: ", count_steps(program))
-
+    print("Part 1:", count_steps(program))
 
 
 def maximize_travel(program):
-    """Reorder the program so that it takes the most steps
+    """Reorder the program so that it takes the most steps.
 
-    Starting at r what is the farthest next color, r then v, b, g, y, o
-    Sort program into this pattern
-    r v b g y o
-
-    This is the reverse of the color pattern in the WAYPOINTS_STRING
-
+    The farthest next color is the same one again (6 steps), then the
+    one just behind it (5 steps). So group the repeats and walk the wheel
+    backwards, starting from r: r v b g y o
     """
     alphabet = "rvbgyo"
-    return sorted(program, key=lambda word: [alphabet.index(c) for c in word])
+    return sorted(program, key=alphabet.index)
+
 
 def check_examples_part2():
     assert count_steps(maximize_travel("rybryb")) == 32
@@ -65,8 +56,10 @@ def check_examples_part2():
     assert count_steps(maximize_travel("groovyyoyo")) == 55
     assert count_steps(maximize_travel("roygbvroygbvroygbv")) == 103
 
+
 def run_part2(filename):
-    print("Part 2: ", count_steps(maximize_travel(read_file(filename))))
+    print("Part 2:", count_steps(maximize_travel(read_file(filename))))
+
 
 def main():
     filename = "day02.txt"
