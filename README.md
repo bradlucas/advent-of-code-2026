@@ -2,14 +2,16 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 4** ⭐
+**Stars so far: 6** ⭐
 
 ## Progress
 
-| Day | Solution | Part 1 | Part 2 | Stars | Approach |
-|:---:|:--------:|-------:|-------:|:-----:|----------|
-| [1](https://adventofcode.com/2026/day/1) | [day01.py](python/day01/day01.py) | 114404778 | 301848182 | ⭐⭐ | Rank numbers by frequency with `Counter` |
-| [2](https://adventofcode.com/2026/day/2) | [day02.py](python/day02/day02.py) | 3969 | 6463 | ⭐⭐ | Step around a color wheel; sort to maximize travel |
+| Day                                      | Solution                          |    Part 1 |    Part 2 | Stars | Approach                                                             |
+|:----------------------------------------:|:---------------------------------:|----------:|----------:|:-----:|----------------------------------------------------------------------|
+| [1](https://adventofcode.com/2026/day/1) | [day01.py](python/day01/day01.py) | 114404778 | 301848182 | ⭐⭐  | Rank numbers by frequency with `Counter`                             |
+| [2](https://adventofcode.com/2026/day/2) | [day02.py](python/day02/day02.py) |      3969 |      6463 | ⭐⭐  | Step around a color wheel; sort to maximize travel                   |
+| [3](https://adventofcode.com/2026/day/3) | [day03.py](python/day03/day03.py) |       374 |      1920 | ⭐⭐  | Treat pairs of points as edges; rotate 90° to find the other corners |
+
 
 Everyone gets different puzzle input, so your answers will differ from mine.
 
