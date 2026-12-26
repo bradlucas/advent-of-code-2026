@@ -3,9 +3,10 @@
 
 
 def read_file(fname):
+    CELL_VALUES = {"#": 1, ".": 0}
     with open(fname) as f:
-        return [
-            [1 if char == "#" else 0 for char in line.strip()]
+                return [
+            [CELL_VALUES[char] for char in line.strip()]
             for line in f if line.strip()
         ]
 
