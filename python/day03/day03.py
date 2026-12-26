@@ -48,6 +48,17 @@ def count_squares(matrix):
                 count += 1
     return count
 
+def count_all_squares(matrix):
+    points = find_points(matrix)
+    count = 0
+    for r1, c1 in points:
+        for r2, c2 in points:
+            dr, dc = r2 - r1, c2 - c1
+            # Only use edges going right or down-right, so each square counts once
+            if dr >= 0 and dc > 0:
+                if (r2 + dc, c2 - dr) in points and (r1 + dc, c1 - dr) in points:
+                    count += 1
+    return count
 
 def check_examples_part1():
     # one large square
@@ -136,11 +147,90 @@ def check_examples_part1():
     """)) == 30
 
 
+def check_examples_part2():
+    # 1 square
+    assert count_all_squares(parse("""
+        #...#
+        .....
+        .....
+        .....
+        #...#
+    """)) == 1
+
+    assert count_all_squares(parse("""
+        .#...
+        ....#
+        .....
+        #....
+        ...#.
+    """)) == 1
+
+    assert count_all_squares(parse("""
+        ..#..
+        .....
+        #...#
+        .....
+        ..#..
+    """)) == 1
+
+    assert count_all_squares(parse("""
+        ....#..
+        .......
+        #......
+        .......
+        ......#
+        .......
+        ..#....
+    """)) == 1
+
+    # 6 squares
+    assert count_all_squares(parse("""
+        #..#..#
+        .......
+        .......
+        #..#..#
+        .......
+        .......
+        #..#..#
+    """)) == 6
+
+    assert count_all_squares(parse("""
+        ..#....
+        ....#..
+        .#....#
+        ...#...
+        #....#.
+        ..#....
+        ....#..
+    """)) == 6
+
+    # 5 squares
+    assert count_all_squares(parse("""
+        #.###
+        .##.#
+        ##.##
+        .#.#.
+        .##.#
+    """)) == 5
+
+    # 196 squares
+    assert count_all_squares(parse("""
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+        #######
+    """)) == 196
+
 def main():
     check_examples_part1()
     matrix = read_file("day03.txt")
     print(count_squares(matrix))
 
+    check_examples_part2()
+    print(count_all_squares(matrix))
 
 if __name__ == "__main__":
     main()
