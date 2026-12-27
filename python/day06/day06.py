@@ -24,6 +24,7 @@ EXAMPLE = """
 8-3
 """
 
+
 def parse(text):
     return text.split()
 
@@ -36,7 +37,6 @@ def build_map(instructions):
     """Return a dict of each light to the set of lights it connects to."""
     neighbors = defaultdict(set)
     for instruction in instructions:
-        # parse
         light, others = instruction.split("-")
         for other in others.split(","):
             neighbors[light].add(other)
