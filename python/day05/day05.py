@@ -4,6 +4,9 @@
 from pathlib import Path
 
 
+MAX_DISPLAY = 9999
+
+
 def parse(text):
     return text.split()
 
@@ -67,15 +70,35 @@ def reachable_numbers(buttons, presses):
     return seen
 
 
-def check_example_part1():
+def press_limited(button, value):
+    """Press button or do nothing if press causes value to exceed MAX_DISPLAY"""
+    result = press(button, value)
+    return result if result <= MAX_DISPLAY else value
+
+
+def all_reachable_numbers(buttons):
+    """Return every number reachable from 0 on a four-digit display."""
+    seen = {0}
+    new = {0}
+    while new:
+        new = {press_limited(b, value) for value in new for b in buttons} - seen
+        seen |= new
+    return seen
+
+
+def check_examples():
     s = "[9] [*9] [/2] [1->9] [oct] [bksp]"
-    assert sum(reachable_numbers(parse(s), 3)) == 4268
+    buttons = parse(s)
+    assert sum(reachable_numbers(buttons, 3)) == 4268
+
+    assert sum(all_reachable_numbers(buttons)) == 35332647
 
 
 def main():
-    check_example_part1()
+    check_examples()
     buttons = read_file("day05.txt")
     print("Part 1:", sum(reachable_numbers(buttons, 3)))
+    print("Part 2:", sum(all_reachable_numbers(buttons)))
 
 
 if __name__ == "__main__":

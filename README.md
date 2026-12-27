@@ -2,7 +2,7 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 8** ⭐
+**Stars so far: 10** ⭐
 
 ## Progress
 
@@ -12,6 +12,7 @@ My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [2](https://adventofcode.com/2026/day/2) | [day02.py](python/day02/day02.py) |      3969 |      6463 | ⭐⭐  | Step around a color wheel; sort to maximize travel                   |
 | [3](https://adventofcode.com/2026/day/3) | [day03.py](python/day03/day03.py) |       374 |      1920 | ⭐⭐  | Treat pairs of points as edges; rotate 90° to find the other corners |
 | [4](https://adventofcode.com/2026/day/4) | [day04.py](python/day04/day04.py) |      7934 |      1684 | ⭐⭐  | Find the shortest repeating pattern, with wildcards                  |
+| [5](https://adventofcode.com/2026/day/5) | [day05.py](python/day05/day05.py) |     25131 |  40235559 | ⭐⭐  | Find reachable numbers from button commands                          |
 
 
 Everyone gets different puzzle input, so your answers will differ from mine.
