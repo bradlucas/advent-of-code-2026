@@ -2,7 +2,7 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 10** ⭐
+**Stars so far: 12** ⭐
 
 ## Progress
 
@@ -13,6 +13,7 @@ My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [3](https://adventofcode.com/2026/day/3) | [day03.py](python/day03/day03.py) |       374 |      1920 | ⭐⭐  | Treat pairs of points as edges; rotate 90° to find the other corners |
 | [4](https://adventofcode.com/2026/day/4) | [day04.py](python/day04/day04.py) |      7934 |      1684 | ⭐⭐  | Find the shortest repeating pattern, with wildcards                  |
 | [5](https://adventofcode.com/2026/day/5) | [day05.py](python/day05/day05.py) |     25131 |  40235559 | ⭐⭐  | Find reachable numbers from button commands                          |
+| [6](https://adventofcode.com/2026/day/6) | [day06.py](python/day06/day06.py) |      1555 |     30,50 | ⭐⭐  | Measure steps from the corners to place every light on a grid        |
 
 
 Everyone gets different puzzle input, so your answers will differ from mine.
