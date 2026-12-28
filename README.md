@@ -20,7 +20,7 @@ Everyone gets different puzzle input, so your answers will differ from mine.
 
 ## Running a solution
 
-You need Python 3.8 or later. There is nothing else to install.
+You need Python 3.10 or later. There is nothing else to install.
 
 Puzzle inputs aren't included, because Advent of Code
 [asks people not to share them](https://adventofcode.com/about). To run a day:
