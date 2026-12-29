@@ -164,19 +164,39 @@ def pair_table(area_a, area_b, region):
     return table
 
 
-# 3. guided search
-def steps_guided(region):
-    """Return the same answer as steps_together, trying promising arrangements first."""
+def shelter_distances(region):
+    """Return the steps from every tile to the shelter it can reach."""
+    distances = dict.fromkeys(region.shelters, 0)
+    new = set(region.shelters)
+    steps = 0
+    while new:
+        steps += 1
+        new = {n for tile in new for n in get_neighbors(tile, region.open_tiles)} - distances.keys()
+        distances.update(dict.fromkeys(new, steps))
+    return distances
+
+
+def estimate_alone(region):
+    """Estimate using the robot that is farthest from its shelter."""
+    distances = shelter_distances(region)
+    return lambda robots: max(distances[robot] for robot in robots)
+
+
+def estimate_pairs(region):
+    """Estimate using the pair of robots that needs the most steps."""
     areas = [reachable(robot, region) for robot in region.robots]
     tables = {
         (a, b): pair_table(areas[a], areas[b], region)
         for a, b in combinations(range(len(areas)), 2)
     }
+    return lambda robots: max(table[robots[a], robots[b]] for (a, b), table in tables.items())
 
-    def at_least(robots):
-        """Return the steps the slowest pair needs."""
-        return max(table[robots[a], robots[b]] for (a, b), table in tables.items())
 
+# 3. guided search
+def steps_guided(region):
+    """Return the same answer as steps_together, trying promising arrangements first."""
+    # With only two robots, a pair table would be the whole puzzle
+    at_least = estimate_alone(region) if len(region.robots) == 2 else estimate_pairs(region)
     start = tuple(region.robots)
     fewest = {start: 0}
     queue = [(at_least(start), start)]
@@ -192,24 +212,15 @@ def steps_guided(region):
                 heappush(queue, (steps + at_least(moved), moved))
 
 
-def fewest_steps(region):
-    """Pick the search that suits the region."""
-    # With only two robots, the pair table would be the whole puzzle
-    if len(region.robots) == 2:
-        return steps_together(region)
-    return steps_guided(region)
-
-
 def check_examples_part2():
-    assert fewest_steps(build_board(EXAMPLE1)) == 21
-    assert fewest_steps(build_board(EXAMPLE2)) == 16
-    assert fewest_steps(build_board(EXAMPLE3)) == 34
-    assert steps_together(build_board(EXAMPLE1)) == 21
+    assert steps_together(build_board(EXAMPLE1)) == steps_guided(build_board(EXAMPLE1)) == 21
+    assert steps_together(build_board(EXAMPLE2)) == steps_guided(build_board(EXAMPLE2)) == 16
+    assert steps_together(build_board(EXAMPLE3)) == steps_guided(build_board(EXAMPLE3)) == 34
 
 
 def run_part2():
     regions = parse_regions(read_file("day10.txt"))
-    print("Part 2:", prod(fewest_steps(region) for region in regions))
+    print("Part 2:", prod(steps_guided(region) for region in regions))
 
 
 def main():
