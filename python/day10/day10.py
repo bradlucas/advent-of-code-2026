@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """https://adventofcode.com/2026/day/10"""
 
+from collections import defaultdict
+from heapq import heappop, heappush
+from itertools import combinations, product
 from math import prod
 from pathlib import Path
 from typing import NamedTuple
 
 
 # Each region is a maze of paths (.) and crystals (#). Every robot (@) has to
-# reach a shelter (S). Add up the fewest steps in each region, then multiply
-# the totals.
-
+# reach a shelter (S). Add up the fewest steps in each region, then multiply the totals.
+# In part 2 every robot obeys the same instructions together, and all must be on shelters at once.
 
 EXAMPLE1 = """
 ###################
@@ -42,6 +44,8 @@ EXAMPLE3 = """
 #.#....S#.....#S#...#..S#
 #########################
 """
+
+DIRECTIONS = [(0, -1), (0, 1), (-1, 0), (1, 0)]
 
 
 class Region(NamedTuple):
@@ -96,7 +100,7 @@ def calc_robot_paths(region):
     return [steps_to_shelter(robot, region) for robot in region.robots]
 
 
-def check_example_part1():
+def check_examples_part1():
     assert sum(calc_robot_paths(build_board(EXAMPLE1))) == 28
     assert sum(calc_robot_paths(build_board(EXAMPLE2))) == 36
     assert sum(calc_robot_paths(build_board(EXAMPLE3))) == 48
@@ -107,9 +111,112 @@ def run_part1():
     print("Part 1:", prod(sum(calc_robot_paths(region)) for region in regions))
 
 
+def move_all(robots, direction, open_tiles):
+    """Return the robots' positions after one instruction. Blocked robots stay put."""
+    dx, dy = direction
+    moved = []
+    for x, y in robots:
+        target = (x + dx, y + dy)
+        moved.append(target if target in open_tiles else (x, y))
+    return tuple(moved)
+
+
+def steps_together(region):
+    """Return the fewest instructions that put every robot on a shelter at once."""
+    start = tuple(region.robots)
+    seen = {start}
+    new = {start}
+    steps = 0
+    while not any(region.shelters.issuperset(robots) for robots in new):
+        steps += 1
+        new = {move_all(robots, d, region.open_tiles) for robots in new for d in DIRECTIONS} - seen
+        seen |= new
+    return steps
+
+
+# 1. where can each robot go?
+def reachable(robot, region):
+    """Return every tile the robot could ever stand on."""
+    seen = {robot}
+    new = {robot}
+    while new:
+        new = {n for tile in new for n in get_neighbors(tile, region.open_tiles)} - seen
+        seen |= new
+    return seen
+
+
+# 2. the steps each pair needs
+# This spreads backward from "both on shelters"
+def pair_table(area_a, area_b, region):
+    """Return the steps two robots need from every arrangement of the pair."""
+    came_from = defaultdict(set)
+    for pair in product(area_a, area_b):
+        for direction in DIRECTIONS:
+            came_from[move_all(pair, direction, region.open_tiles)].add(pair)
+
+    new = {pair for pair in product(area_a, area_b) if region.shelters.issuperset(pair)}
+    table = dict.fromkeys(new, 0)
+    steps = 0
+    while new:
+        steps += 1
+        new = {before for pair in new for before in came_from[pair]} - table.keys()
+        table.update(dict.fromkeys(new, steps))
+    return table
+
+
+# 3. guided search
+def steps_guided(region):
+    """Return the same answer as steps_together, trying promising arrangements first."""
+    areas = [reachable(robot, region) for robot in region.robots]
+    tables = {
+        (a, b): pair_table(areas[a], areas[b], region)
+        for a, b in combinations(range(len(areas)), 2)
+    }
+
+    def at_least(robots):
+        """Return the steps the slowest pair needs."""
+        return max(table[robots[a], robots[b]] for (a, b), table in tables.items())
+
+    start = tuple(region.robots)
+    fewest = {start: 0}
+    queue = [(at_least(start), start)]
+    while queue:
+        _, robots = heappop(queue)
+        if region.shelters.issuperset(robots):
+            return fewest[robots]
+        steps = fewest[robots] + 1
+        for direction in DIRECTIONS:
+            moved = move_all(robots, direction, region.open_tiles)
+            if steps < fewest.get(moved, steps + 1):
+                fewest[moved] = steps
+                heappush(queue, (steps + at_least(moved), moved))
+
+
+def fewest_steps(region):
+    """Pick the search that suits the region."""
+    # With only two robots, the pair table would be the whole puzzle
+    if len(region.robots) == 2:
+        return steps_together(region)
+    return steps_guided(region)
+
+
+def check_examples_part2():
+    assert fewest_steps(build_board(EXAMPLE1)) == 21
+    assert fewest_steps(build_board(EXAMPLE2)) == 16
+    assert fewest_steps(build_board(EXAMPLE3)) == 34
+    assert steps_together(build_board(EXAMPLE1)) == 21
+
+
+def run_part2():
+    regions = parse_regions(read_file("day10.txt"))
+    print("Part 2:", prod(fewest_steps(region) for region in regions))
+
+
 def main():
-    check_example_part1()
+    check_examples_part1()
     run_part1()
+    check_examples_part2()
+    run_part2()
 
 
 if __name__ == "__main__":
