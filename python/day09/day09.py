@@ -21,6 +21,7 @@ L-J
 SHAPES = "|-F7LJ"
 CONNECTS = {"|": "UD", "-": "LR", "F": "DR", "7": "DL", "L": "UR", "J": "UL", "#": ""}
 OPPOSITE = {"U": "D", "D": "U", "L": "R", "R": "L"}
+STEPS = {"U": (0, -1), "D": (0, 1), "L": (-1, 0), "R": (1, 0)}
 
 
 def parse(text):
@@ -133,10 +134,87 @@ def run_part1():
     print("Part 1:", calc_print_time(fixup_traces(read_file("day09.txt"))))
 
 
+def follow(board, x, y, side):
+    """Follow traces to the next damaged tile. Return it and the number of traces."""
+    length = 0
+    while True:
+        dx, dy = STEPS[side]
+        x, y = x + dx, y + dy
+        if board[x, y] == ".":
+            return (x, y), length
+        length += 1
+        # Leave by the side we didn't come in on
+        side = CONNECTS[board[x, y]].replace(OPPOSITE[side], "")
+
+
+def find_early_loops(board):
+    """Return the (x, y, side) of every connection that would close a loop too soon."""
+    loop_size = sum(cell != "#" for cell in board.values())
+    blocked = set()
+    for (x, y), cell in board.items():
+        if cell != ".":
+            continue
+        for side, neighbor in get_neighbors(board, x, y).items():
+            if neighbor == "." or OPPOSITE[side] not in CONNECTS[neighbor]:
+                continue    # no trace leads away on this side
+            end, length = follow(board, x, y, side)
+            for other, (dx, dy) in STEPS.items():
+                if (x + dx, y + dy) == end and length + 2 < loop_size:
+                    blocked.add((x, y, other))
+    return blocked
+
+
+def complete_loop(board):
+    """Repair every damaged tile so the traces form one loop. Return the board.
+
+    Fix what the neighbors tell us, then block any connection that would
+    close a loop too early, which leaves fewer shapes that fit. Repeat until
+    nothing changes.
+    """
+    fixup_traces(board)
+    changed = True
+    while changed:
+        changed = False
+        blocked = find_early_loops(board)
+        for (x, y), cell in board.items():
+            if cell != ".":
+                continue
+            neighbors = get_neighbors(board, x, y)
+            for side in neighbors:
+                if (x, y, side) in blocked:
+                    neighbors[side] = "#"
+            replacements = get_replacements(neighbors)
+            if len(replacements) == 1:
+                board[x, y] = replacements[0]
+                changed = True
+        fixup_traces(board)
+    return board
+
+
+def is_single_loop(board):
+    """Return whether one loop passes through every tile that isn't an obstruction."""
+    start = next(position for position, cell in board.items() if cell != "#")
+    (x, y), side, length = start, CONNECTS[board[start]][0], 0
+    while True:
+        dx, dy = STEPS[side]
+        x, y = x + dx, y + dy
+        side = CONNECTS[board[x, y]].replace(OPPOSITE[side], "")
+        length += 1
+        if (x, y) == start:
+            return length == sum(cell != "#" for cell in board.values())
+
+
+def run_part2():
+    board = complete_loop(read_file("day09.txt"))
+    assert is_single_loop(board)
+    print("Part 2:", calc_print_time(board))
+
+
 def main():
     check_example_part1()
     check_fixup()
     run_part1()
+    run_part2()
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 16** ⭐
+**Stars so far: 18** ⭐
 
 ## Progress
 
@@ -16,6 +16,7 @@ My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [6](https://adventofcode.com/2026/day/6) | [day06.py](python/day06/day06.py) |             1555 |            30,50 | ⭐⭐  | Measure steps from the corners to place every light on a grid        |
 | [7](https://adventofcode.com/2026/day/7) | [day07.py](python/day07/day07.py) |      14770,18422 |      10783,16349 | ⭐⭐  | Locate nodes in passes; solve simultaneous equations for the rest    |
 | [8](https://adventofcode.com/2026/day/8) | [day08.py](python/day08/day08.py) | dqgcpfcbfqgcbvdq | pfvdqgbcpfvdqqfb | ⭐⭐  | Trace each letter back to the seed instead of building the string    |
+| [9](https://adventofcode.com/2026/day/9) | [day09.py](python/day09/day09.py) | 8117765593 | 8827908951 | ⭐⭐  | Repair tiles from their neighbors; block early loops to get one loop |
 
 
 Everyone gets different puzzle input, so your answers will differ from mine.
