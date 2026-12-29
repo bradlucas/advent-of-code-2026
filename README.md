@@ -2,7 +2,7 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 20** ⭐
+**Stars so far: 22** ⭐
 
 ## Progress
 
@@ -18,6 +18,7 @@ My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [8](https://adventofcode.com/2026/day/8)   | [day08.py](python/day08/day08.py) | dqgcpfcbfqgcbvdq | pfvdqgbcpfvdqqfb | ⭐⭐  | Trace each letter back to the seed instead of building the string    |
 | [9](https://adventofcode.com/2026/day/9)   | [day09.py](python/day09/day09.py) |       8117765593 |       8827908951 | ⭐⭐  | Repair tiles from their neighbors; block early loops to get one loop |
 | [10](https://adventofcode.com/2026/day/10) | [day10.py](python/day10/day10.py) |      35693199360 |        881654400 | ⭐⭐  | Search one robot at a time, then all together with A\*               |
+| [11](https://adventofcode.com/2026/day/11) | [day11.py](python/day11/day11.py) |          6410713 |  135989496682838 | ⭐⭐  | Run the program on whole ranges of values, counting the overlaps     |
 
 
 Everyone gets different puzzle input, so your answers will differ from mine.
