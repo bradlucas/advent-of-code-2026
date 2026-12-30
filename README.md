@@ -2,7 +2,7 @@
 
 My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 
-**Stars so far: 22** ⭐
+**Stars: 24 of 24** ⭐
 
 ## Progress
 
@@ -19,7 +19,9 @@ My Python solutions to [Advent of Code 2026](https://adventofcode.com/2026).
 | [9](https://adventofcode.com/2026/day/9)   | [day09.py](python/day09/day09.py) |       8117765593 |       8827908951 | ⭐⭐  | Repair tiles from their neighbors; block early loops to get one loop |
 | [10](https://adventofcode.com/2026/day/10) | [day10.py](python/day10/day10.py) |      35693199360 |        881654400 | ⭐⭐  | Search one robot at a time, then all together with A\*               |
 | [11](https://adventofcode.com/2026/day/11) | [day11.py](python/day11/day11.py) |          6410713 |  135989496682838 | ⭐⭐  | Run the program on whole ranges of values, counting the overlaps     |
+| [12](https://adventofcode.com/2026/day/12) | [day12.py](python/day12/day12.py) |  918417571642790 |                – | ⭐⭐  | Measure steps between the sides of each room, one size at a time     |
 
+Day 12 has no part 2 puzzle; its second star comes from finishing all the others.
 
 Everyone gets different puzzle input, so your answers will differ from mine.
 
